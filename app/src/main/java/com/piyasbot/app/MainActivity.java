@@ -62,7 +62,11 @@ public class MainActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
 
         IntentFilter filter = new IntentFilter(BotForegroundService.ACTION_APP_STOPPED);
-        ContextCompat.registerReceiver(this, stopReceiver, filter, ContextCompat.RECEIVER_NOT_EXPORTED);
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            registerReceiver(stopReceiver, filter, ContextCompat.RECEIVER_NOT_EXPORTED);
+        } else {
+            registerReceiver(stopReceiver, filter);
+        }
 
         FrameLayout root = new FrameLayout(this);
         root.setBackgroundColor(Color.parseColor("#0B1120"));
@@ -99,7 +103,7 @@ public class MainActivity extends AppCompatActivity {
         loadingOverlay.setBackgroundColor(Color.parseColor("#0B1120"));
 
         ImageView logo = new ImageView(this);
-        logo.setImageResource(R.drawable.app_logo);
+        logo.setImageResource(R.mipmap.ic_launcher);
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(260, 260);
         lp.bottomMargin = 32;
         loadingOverlay.addView(logo, lp);
